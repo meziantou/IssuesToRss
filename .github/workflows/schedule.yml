@@ -17,7 +17,7 @@ jobs:
     - uses: actions/checkout@v7.0.1
     
     - name: Setup .NET Core
-      uses: actions/setup-dotnet@v6.0.0
+      uses: actions/setup-dotnet@v6.1.0
 
     # NuGet is flaky recently, let's retry the step a few time
     - name: Generate feeds
