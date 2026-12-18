@@ -25,13 +25,13 @@ internal static class Program
         var outputDirectory = FullPath.FromPath(args[0]);
         var githubToken = args.Length > 1 ? args[1] : null;
 
-        var pipeline = new MarkdownPipelineBuilder().UseAdvancedExtensions().Build();
+        var markdownOptions = new MarkdownParseOptions { Extensions = MarkdownExtensions.Advanced };
 
         string ConvertMarkdownToHtml(string markdown)
         {
             try
             {
-                return MarkdownConverter.ToHtml(markdown ?? "", pipeline);
+                return MarkdownConverter.ToHtml(markdown ?? "", markdownOptions);
             }
             catch
             {
